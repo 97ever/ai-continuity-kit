@@ -1,3 +1,3 @@
 # Next
 
-Have a fresh reviewer reproduce the task criteria at the specified implementation commit and report evidence.
+Obtain fresh independent evidence for the hardened candidate using the task in the delivery commit.

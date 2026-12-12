@@ -10,7 +10,8 @@ checkout. See [license proposal](LICENSE-PROPOSAL.md).
 ## Quick start
 
 Use Python 3.10+ and Git 2.31+ on PATH. Keep this checkout separate from
-the project you are documenting. Run the commands from the kit root.
+the project you are documenting. Begin in the kit root (`ai-continuity-kit`).
+If you renamed the checkout, adjust the directory name in the commands.
 No package installation is needed. Replace `python` with `python3` if needed.
 On Windows you can replace `python -I kit.py` with `.\kit.ps1` (requires
 `python` on PATH). In Bash you can use `bash kit.sh`.
@@ -44,8 +45,8 @@ because the CLI rejects parent traversal.
 
 ### 2. Hand over a session
 
-Run the following from the **demo root**. Use the actual kit location
-if the checkout has a different name.
+Start in the **kit root**, where step 1 ended. The first command switches
+to the **demo root**. Stay there for the rest of steps 2 and 3.
 
 ```sh
 cd ../word-demo
@@ -73,6 +74,11 @@ The result should be 2. No conversation history is needed.
 | .ai/DECISIONS.md | Sequential proposals with source, reason and impact |
 | .ai/CURRENT_STATE.md | Completed work, author evidence, runtime, branch, base commit, deployment, blockers and date |
 | .ai/NEXT.md | The immediate next action |
+
+This checkout uses the same four files to maintain the kit itself.
+`init` creates missing context files and a root `AGENTS.md`. Only a review
+request adds `.ai/handoff/VERIFY_TASK.md`. It points to the implementation
+under review. Git history preserves earlier requests.
 
 Only the owner should change a proposal to ACCEPTED after confirmation.
 Preserve old records when marking them SUPERSEDED and link the replacement.
@@ -118,7 +124,7 @@ grant approval. Release decisions stay with the owner.
 
 ## Testing and limitations
 
-Run `python -m unittest discover -s tests -v` and
+From the **kit root**, run `python -m unittest discover -s tests -v` and
 `python examples/wordcount/test_count.py`. The suite uses temporary local
 repositories. Bash and PowerShell inspection tests skip if their shells
 are absent. See [security boundaries](SECURITY.md).

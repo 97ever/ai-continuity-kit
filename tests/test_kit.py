@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 KIT = Path(__file__).resolve().parents[1]
+POWERSHELL = shutil.which("pwsh") or shutil.which("powershell")
 BASH = shutil.which("bash")
 if os.name == "nt":
     # System32/bash.exe launches WSL and cannot consume native Git paths.
@@ -167,12 +168,55 @@ class KitTest(unittest.TestCase):
         self.assertIn("ignored", self.kit("gate", *GATE, ok=False))
         self.assertFalse(self.task.exists())
 
-    @unittest.skipUnless(shutil.which("pwsh"), "PowerShell unavailable")
+    def test_remote_dot_segments(self):
+        self.setup_git()
+        for prefix in ("https://example.invalid/", "git@localhost:"):
+            for path in ("./repo", "../repo", "org/./repo", "org/../repo", "org/.", "org/.."):
+                with self.subTest(prefix=prefix, path=path):
+                    self.git("remote", "set-url", "origin", prefix + path)
+                    try:
+                        error = self.kit("gate", *GATE, ok=False)
+                        self.assertIn("origin", error)
+                        self.assertFalse(self.task.exists())
+                    finally:
+                        self.task.unlink(missing_ok=True)
+        self.git("remote", "set-url", "origin", "git@localhost:org.dev/.demo.git")
+        self.kit("gate", *GATE)
+        self.assertIn("org.dev/.demo.git", self.task.read_text())
+
+    @unittest.skipUnless(BASH and POWERSHELL, "Both shells required")
+    def test_exact_commit_field(self):
+        self.setup_git()
+        self.task.parent.mkdir()
+        runners = ([BASH, (KIT / "inspect-task.sh").as_posix()],
+                   [POWERSHELL, "-NoProfile", "-File", KIT / "inspect-task.ps1"])
+        for suffix in (":suffix", ":", ": extra:fields", " extra", " ", "\nCommit:", "\nCommit: bad", ""):
+            sha = self.git("rev-parse", "HEAD")
+            self.task.write_bytes(f"Commit: {sha}{suffix}\n".encode())
+            self.commit()
+            for runner in runners:
+                with self.subTest(shell=runner[0], suffix=suffix):
+                    execute(*runner, cwd=self.root, ok=not suffix)
+
+    @unittest.skipUnless(POWERSHELL, "PowerShell unavailable")
+    def test_powershell_arguments(self):
+        self.setup_git()
+        self.kit("gate", *GATE)
+        delivery = self.commit()
+        for shell in filter(None, (shutil.which("pwsh"), shutil.which("powershell"))):
+            runner = [shell, "-NoProfile", "-File", KIT / "inspect-task.ps1"]
+            for args in (["-Unknown"], ["HEAD", "-Unknown"], ["--all"], ["HEAD", "extra"]):
+                with self.subTest(shell=shell, args=args):
+                    execute(*runner, *args, cwd=self.root, ok=False)
+            for args in (["HEAD"], ["-Ref", delivery]):
+                self.assertIn(delivery, execute(*runner, *args, cwd=self.root))
+
+    @unittest.skipUnless(POWERSHELL, "PowerShell unavailable")
     def test_powershell_delivery(self):
         self.setup_git()
         self.kit("gate", *GATE)
         delivery = self.commit()
-        runner = ["pwsh", "-NoProfile", "-File", KIT / "inspect-task.ps1"]
+        runner = [POWERSHELL, "-NoProfile", "-File", KIT / "inspect-task.ps1"]
         self.assertIn(delivery, execute(*runner, cwd=self.root))
         (self.root / "unrelated").touch()
         self.commit()

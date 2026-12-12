@@ -110,7 +110,10 @@ def gate(root, ai, args):
     if git(root, "status", "--porcelain", "--untracked-files=normal"):
         raise ValueError("commit or set aside all work before generating a task")
     repo = git(root, "remote", "get-url", "origin")
-    if not re.fullmatch(r"(?:https://[\w.-]+/|git@[\w.-]+:)[\w.-]+(?:/[\w.-]+)+", repo, re.ASCII):
+    origin = re.fullmatch(
+        r"(?:https://[\w.-]+/|git@[\w.-]+:)([\w.-]+(?:/[\w.-]+)+)", repo, re.ASCII
+    )
+    if not origin or any(part in (".", "..") for part in origin[1].split("/")):
         raise ValueError("use a credential-free HTTPS or git@host:group/project origin")
     directory = ai / "handoff"
     validate(directory, directory=True)

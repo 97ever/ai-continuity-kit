@@ -1,3 +1,4 @@
+[CmdletBinding()]
 param([string]$Ref = 'HEAD')
 $ErrorActionPreference = 'Stop'
 
@@ -7,7 +8,7 @@ function Invoke-ProjectGit {
     if ($LASTEXITCODE -ne 0) {
         throw "Git object check failed ($($Arguments[0]))"
     }
-    return ($output -join "`n").TrimEnd()
+    return ($output -join "`n")
 }
 
 $delivery = Invoke-ProjectGit @('rev-parse', '--verify', '--end-of-options', "$Ref^{commit}")

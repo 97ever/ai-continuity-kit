@@ -1,6 +1,8 @@
 # License proposal
 
-MIT is proposed for the source, templates and example. Its short notice
+MIT is proposed for project-owned code, scripts, templates, documentation,
+tests, workflow configuration and the example. External tools and GitHub
+Actions retain their own licenses. The short MIT notice
 and permissive redistribution terms fit a tool whose templates are copied
 into other projects. See the [OSI text](https://opensource.org/license/mit).
 
