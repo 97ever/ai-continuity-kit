@@ -1,10 +1,9 @@
 # Current state
 
-Completed: Hardened task inspection and remote validation, added regression tests and clarified the demo workflow.
-Verified (author only): Windows tool and example suites. The earlier independent result applies only to the previous implementation.
-Environment: Python 3.11, Git, PowerShell and Git Bash.
-Branch / deployment: main, unreleased.
-Blockers: Fresh review, rights confirmation, license and release approval outstanding.
+Version: v1.0.0 on main, licensed under MIT.
+Scope: File-based handoff, decision proposals and commit-pinned verification requests.
+Independent review: Passed for implementation `5562229924d17e4946c22c114adfa4b65bf333c6`.
+Release scope: Documentation, project status and licensing only. The reviewed implementation is unchanged.
+Test environments: Windows and Ubuntu. See the Actions run for the exact revision.
+Known limitation: The Bash inspector ignores extra positional arguments.
 Last updated: 2026-12-12
-
-Independent verification pending.

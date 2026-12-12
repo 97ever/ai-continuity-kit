@@ -1,3 +1,4 @@
 # Next
 
-Obtain fresh independent evidence for the hardened candidate using the task in the delivery commit.
+Triage reproducible reports against the v1.0.0 tag. Request fresh independent
+review for any behavior change before the next release.

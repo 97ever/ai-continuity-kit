@@ -4,13 +4,28 @@ Carry a coding task from one session to the next with four Markdown files.
 Give a separate reviewer a testable request tied to an exact Git commit.
 No account, model API, server or background process is needed to run the CLI.
 
-**V1.0 candidate · unreleased · license pending.** This is an evaluation
-checkout. See [license proposal](LICENSE-PROPOSAL.md).
+Developed and maintained by **Creative LD** under the [MIT License](LICENSE).
+
+## Get v1.0.0
+
+Use Python 3.10+ and Git 2.31+ on PATH. The kit uses the Python standard
+library and needs no third-party Python packages. Clone the release into
+its own directory alongside the projects you want to document.
+
+```sh
+git clone --branch v1.0.0 https://github.com/97ever/ai-continuity-kit.git
+cd ai-continuity-kit
+python -I kit.py --help
+```
+
+For an existing project, run `python -I kit.py init "/absolute/path/to/project"`
+from the kit root. On Windows, supply the full path to your project instead.
+Review the generated files before committing them. To try the whole workflow
+without touching an existing project, follow the example below.
 
 ## Quick start
 
-Use Python 3.10+ and Git 2.31+ on PATH. Keep this checkout separate from
-the project you are documenting. Begin in the kit root (`ai-continuity-kit`).
+Begin in the kit root (`ai-continuity-kit`).
 If you renamed the checkout, adjust the directory name in the commands.
 No package installation is needed. Replace `python` with `python3` if needed.
 On Windows you can replace `python -I kit.py` with `.\kit.ps1` (requires
@@ -130,6 +145,14 @@ repositories. Bash and PowerShell inspection tests skip if their shells
 are absent. See [security boundaries](SECURITY.md).
 
 Windows PowerShell, PowerShell 7 and Git Bash were exercised on Windows.
-The CI matrix targets Windows and Ubuntu. Check actual runs for each
-revision. The interface is plain files. No agent-specific integration or
-other operating system is certified.
+The CI matrix covers Windows and Ubuntu with Python 3.10 and 3.13.
+macOS has not been tested. Agents interact through plain files. No
+agent-specific integration is required or certified.
+
+Pass only one revision to the Bash inspector. It ignores extra positional
+arguments. PowerShell rejects them. Both inspectors validate the task
+against the delivery commit's first parent. Neither authenticates a reviewer.
+
+## License
+
+Copyright (c) 2026 Wong Lin Fung. See the [MIT License](LICENSE) for terms.

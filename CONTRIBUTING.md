@@ -1,7 +1,8 @@
 # Contributing
 
-This candidate is under private evaluation. Wait for a license decision
-before submitting code for redistribution. Use synthetic examples only.
+Contributions are welcome under the [MIT License](LICENSE). Submit only
+material you have the right to share. Use synthetic examples and remove
+private project details from code, tests, reports and screenshots.
 
 1. Read the README and security boundaries. Work on a topic branch.
 2. Reproduce the problem in a disposable Git project. Add a focused test.
