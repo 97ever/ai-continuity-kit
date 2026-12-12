@@ -7,6 +7,13 @@ import tempfile
 import unittest
 
 KIT = Path(__file__).resolve().parents[1]
+BASH = shutil.which("bash")
+if os.name == "nt":
+    # System32/bash.exe launches WSL and cannot consume native Git paths.
+    git_bin = Path(shutil.which("git")).resolve()
+    git_bash = git_bin.parents[1] / "bin" / "bash.exe"
+    if git_bash.is_file():
+        BASH = str(git_bash)
 TASK = ".ai/handoff/VERIFY_TASK.md"
 ORIGIN = "https://example.invalid/tools/demo.git"
 GATE = ["--kind", "change", "--reason", "Core logic changed", "--task", "Review counter",
@@ -201,12 +208,12 @@ class KitTest(unittest.TestCase):
         self.kit("init", ok=False)
         self.assertFalse(list(outside.iterdir()))
 
-    @unittest.skipUnless(shutil.which("bash"), "Bash unavailable")
+    @unittest.skipUnless(BASH, "Bash unavailable")
     def test_inspect_committed_task(self):
         self.setup_git()
         self.kit("gate", *GATE)
         delivery = self.commit()
-        runner = ["bash", (KIT / "inspect-task.sh").as_posix()]
+        runner = [BASH, (KIT / "inspect-task.sh").as_posix()]
         self.assertIn(delivery, execute(*runner, cwd=self.root))
         self.task.write_text("Commit: bad\n")
         self.commit()
